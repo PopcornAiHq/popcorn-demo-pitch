@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popcorn</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ===== TERMINAL LANDING SCREEN ===== -->
+  <div id="terminalOverlay" class="terminal-overlay">
+    <div class="terminal" id="terminalContainer"></div>
+    <button class="terminal-skip" id="terminalSkip">Skip</button>
+  </div>
+
+  <div id="app" style="display:none">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="logo.svg" alt="Popcorn" class="logo-img">
+        </div>
+        <button class="btn-new-channel" id="btnNewChannel">+ New</button>
+      </div>
+
+      <div class="channel-list" id="channelList">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-avatar avatar-photo">
+          <img src="brina_lee.jpeg" alt="Brina">
+        </div>
+        <div class="user-info">
+          <div class="user-name">Brina</div>
+          <div class="user-status">Online</div>
+        </div>
+        <div class="sidebar-footer-actions">
+          <button id="btnThemeToggle" title="Toggle theme">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+          <button title="Settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== CENTER COLUMN ===== -->
+    <main class="center-column" id="centerColumn">
+      <div class="canvas-area" id="canvasArea">
+        <div class="feedback-session-overlay" id="feedbackSessionOverlay" style="display:none">
+          <div class="feedback-session-notice">
+            <div class="feedback-session-visual">
+              <div class="feedback-session-icon-card feedback-session-icon-left" id="feedbackSessionCountdown">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.2 17.6 2.6-7.7 7.7-2.6L3 3z"/><path d="M10.2 20.6l3.2-6.3"/><path d="M12.8 12.9L20.6 10.2"/></svg>
+              </div>
+              <div class="feedback-session-link" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+              </div>
+              <div class="feedback-session-icon-card feedback-session-icon-right" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M8 9h8"></path><path d="M8 13h5"></path></svg>
+              </div>
+            </div>
+            <div class="feedback-session-copy-block">
+              <div class="feedback-session-title" id="feedbackSessionTitle">Start walkthrough</div>
+              <p class="feedback-session-copy" id="feedbackSessionLeadCopy">Talk while you explore, we'll turn it into a clean summary for the team.</p>
+              <p class="feedback-session-copy-strong" id="feedbackSessionCaptureCopy">We capture: Voice (transcript) · Clicks + cursor movement</p>
+              <p class="feedback-session-copy" id="feedbackSessionPostCopy">Nothing posts until you stop and share.</p>
+              <div class="feedback-session-actions">
+                <button class="btn-feedback-session-start" id="btnFeedbackSessionStart" type="button">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.2 17.6 2.6-7.7 7.7-2.6L3 3z"/><path d="M10.2 20.6l3.2-6.3"/><path d="M12.8 12.9L20.6 10.2"/></svg>
+                  <span>Let's go</span>
+                </button>
+                <button class="btn-feedback-session-cancel" id="btnFeedbackSessionCancel" type="button">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Prototype frame or chat placeholder -->
+        <div class="prototype-frame" id="prototypeFrame" style="display:none">
+          <iframe id="prototypeIframe" sandbox="allow-scripts"></iframe>
+        </div>
+        <div class="chat-placeholder" id="chatPlaceholder">
+          <div class="placeholder-icon">💬</div>
+          <h3>No prototype attached</h3>
+          <p>This channel is for conversation only. Select a prototype channel to see the embedded canvas.</p>
+        </div>
+      </div>
+
+      <div class="channel-chat-view" id="channelChatView" style="display:none">
+        <div class="channel-chat-header">
+          <div class="channel-chat-header-inner">
+            <div class="channel-chat-title-row">
+              <h2 id="channelChatTitle"># book-club</h2>
+              <span class="channel-chat-badge" id="channelChatBadge">6 members</span>
+            </div>
+            <p id="channelChatSubtitle">Async conversations with threads in the sidebar.</p>
+          </div>
+        </div>
+        <div class="channel-chat-main">
+          <div class="channel-chat-main-inner">
+            <div class="message-list channel-chat-list" id="channelChatList"></div>
+          </div>
+        </div>
+        <div class="channel-chat-compose">
+          <div class="channel-chat-compose-inner">
+            <div class="message-input-wrap">
+              <textarea id="channelChatInput" rows="1" placeholder="Message #book-club&#x2026;"></textarea>
+              <button class="send-btn" id="channelChatSend" title="Send">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-toolbar-shell" id="canvasToolbarShell">
+        <div class="canvas-toolbar" id="canvasToolbar">
+          <div class="canvas-toolbar-meta">
+            <button class="toolbar-icon-btn toolbar-mobile-only" id="btnHamburger" title="Toggle sidebar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <button class="toolbar-icon-btn" id="btnProtoRefresh" title="Refresh prototype" aria-label="Refresh prototype">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 3v6h-6"></path>
+                <path d="M3 21v-6h6"></path>
+                <path d="M21 9a9 9 0 0 0-15-3.4L3 9"></path>
+                <path d="M3 15a9 9 0 0 0 15 3.4L21 15"></path>
+              </svg>
+            </button>
+            <!-- Version dropdown (prototype channels only) -->
+            <div class="version-dropdown" id="versionDropdown" style="display:none">
+              <button class="version-btn" id="versionBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="version-btn-main">
+                  <span class="version-btn-avatar-slot" id="versionBtnAvatarSlot" style="display:none"></span>
+                  <span class="version-btn-copy">
+                  <span class="version-btn-kicker" id="versionKicker">Version</span>
+                  <span class="version-btn-value" id="versionLabel">v0</span>
+                  <span class="version-btn-meta" id="versionMeta" style="display:none"></span>
+                  </span>
+                </span>
+                <span class="arrow" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6"></path>
+                  </svg>
+                </span>
+              </button>
+              <div class="version-menu" id="versionMenu" role="listbox" tabindex="-1">
+                <button class="version-menu-item active" data-version="0" type="button" role="option" aria-selected="true" tabindex="0">
+                  <span class="version-item-copy">
+                    <span class="version-item-title">v0</span>
+                    <span class="version-item-desc">Original baseline</span>
+                  </span>
+                  <span class="check">&#x2713;</span>
+                </button>
+              </div>
+            </div>
+            <div class="publish-split" id="publishSplit" style="display:none">
+              <button class="btn-publish-version" id="btnPublishVersion" type="button">
+                <span class="publish-icon">🍿</span>
+                <span>Pop the app!</span>
+              </button>
+              <button class="btn-publish-cancel" id="btnCancelPreview" type="button">Cancel</button>
+            </div>
+          </div>
+
+          <div class="canvas-toolbar-actions">
+            <div class="capture-slot" id="captureSlot" style="display:none">
+              <button class="btn-capture" id="btnCapture">
+                <svg class="capture-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.2 17.6 2.6-7.7 7.7-2.6L3 3z"/><path d="M10.2 20.6l3.2-6.3"/><path d="M12.8 12.9L20.6 10.2"/></svg>
+                <span class="capture-label">Talk through</span>
+                <span class="capture-shortcut">R</span>
+              </button>
+              <div class="recording-pill" id="recordingPill">
+                <div class="rec-dot"></div>
+                <span class="rec-label" id="recLabel">Recording</span>
+                <div class="waveform" id="waveform"></div>
+                <div class="pill-actions">
+                  <button class="pill-btn" id="btnPauseResume" title="Pause">&#x23F8;</button>
+                  <button class="pill-btn stop" id="btnStopRec" title="Stop">&#x25A0;</button>
+                </div>
+              </div>
+            </div>
+            <button class="toolbar-icon-btn" id="btnFullscreen" title="Full screen">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== RIGHT PANEL ===== -->
+    <aside class="right-panel" id="rightPanel">
+      <div class="right-panel-header">
+        <div class="right-panel-header-copy">
+          <h3 id="rightPanelTitle">
+            <span class="right-panel-channel-title">
+              <span class="right-panel-channel-hash">#</span>
+              <span class="right-panel-channel-name">prototype-careers-page</span>
+            </span>
+          </h3>
+          <div class="right-panel-subtitle" id="rightPanelSubtitle" style="display:none"></div>
+          <div class="right-panel-stats" id="rightPanelStats"></div>
+        </div>
+        <div class="panel-actions">
+          <button id="btnThreadOptions" title="Thread options" aria-label="Thread options" aria-haspopup="menu" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/></svg>
+          </button>
+          <button id="btnCollapsePanel" title="Close panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="thread-options-menu" id="threadOptionsMenu" style="display:none">
+        <button class="thread-option-item" type="button" data-thread-option="channel-info">
+          <span class="thread-option-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><path d="M12 7h.01"/></svg>
+          </span>
+          <span>Channel info</span>
+        </button>
+        <button class="thread-option-item" type="button" data-thread-option="members">
+          <span class="thread-option-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span>Members</span>
+        </button>
+        <button class="thread-option-item" type="button" data-thread-option="notifications">
+          <span class="thread-option-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17h5l-1.4-1.4A2 2 0 0 1 18 14.2V11a6 6 0 0 0-4-5.7V4a2 2 0 1 0-4 0v1.3A6 6 0 0 0 6 11v3.2a2 2 0 0 1-.6 1.4L4 17h5"/><path d="M9.5 19a2.5 2.5 0 0 0 5 0"/></svg>
+          </span>
+          <span>Notifications</span>
+        </button>
+        <button class="thread-option-item" type="button" data-thread-option="settings">
+          <span class="thread-option-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.03.03a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.03-.03A1.8 1.8 0 0 0 15 19.4a1.8 1.8 0 0 0-1 .55 1.8 1.8 0 0 0-.4 1.12V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.05a1.8 1.8 0 0 0-.4-1.12 1.8 1.8 0 0 0-1-.55 1.8 1.8 0 0 0-1.98.36l-.03.03a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.03-.03A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-.55-1 1.8 1.8 0 0 0-1.12-.4H2.9a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.05a1.8 1.8 0 0 0 1.12-.4 1.8 1.8 0 0 0 .55-1 1.8 1.8 0 0 0-.36-1.98l-.03-.03a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.03.03A1.8 1.8 0 0 0 9 4.6a1.8 1.8 0 0 0 1-.55 1.8 1.8 0 0 0 .4-1.12V2.9a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.05a1.8 1.8 0 0 0 .4 1.12 1.8 1.8 0 0 0 1 .55 1.8 1.8 0 0 0 1.98-.36l.03-.03a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.03.03A1.8 1.8 0 0 0 19.4 9a1.8 1.8 0 0 0 .55 1 1.8 1.8 0 0 0 1.12.4h.05a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.05a1.8 1.8 0 0 0-1.12.4 1.8 1.8 0 0 0-.55 1z"/></svg>
+          </span>
+          <span>Settings</span>
+        </button>
+        <button class="thread-option-item" type="button" data-thread-option="duplicate-channel">
+          <span class="thread-option-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </span>
+          <span>Duplicate channel</span>
+        </button>
+      </div>
+
+      <div class="message-list" id="messageList">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="thread-sticky-summary" id="threadStickySummary"></div>
+      <div class="composer-update-status" id="composerUpdateStatus" style="display:none">
+        <div class="composer-update-status-left">
+          <span class="composer-update-status-avatar bot-avatar">🍿</span>
+          <span class="composer-update-status-copy">
+            <span class="composer-update-status-title" id="composerUpdateStatusTitle">Gathering and processing notes</span>
+            <span class="composer-update-status-meta" id="composerUpdateStatusMeta" style="display:none"></span>
+          </span>
+        </div>
+        <div class="composer-update-status-right">
+          <span class="typing-dots inline composer-update-loader" aria-hidden="true">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </span>
+          <button class="composer-update-status-stop" id="btnComposerUpdateStop" type="button" title="Stop update" aria-label="Stop update">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="2"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="message-input-container" id="messageInputContainer">
+        <div class="message-input-wrap thread-composer-wrap">
+          <textarea id="messageInput" rows="1" placeholder="Message #prototype-careers-page&#x2026;"></textarea>
+          <div class="slash-command-menu" id="slashCommandMenu" style="display:none"></div>
+          <div class="message-input-actions">
+            <div class="message-input-actions-left">
+              <div class="composer-command-split" id="composerCommandSplit" style="display:none">
+                <button class="composer-command-main" id="btnComposerCommandMain" type="button" title="Commands">
+                  <span class="composer-command-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                      <path d="M12 5v14"></path>
+                      <path d="M5 12h14"></path>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <button class="agent-model-btn" id="btnAgentModel" type="button" style="display:none">Sonnet 4.6 [Claude]</button>
+            </div>
+            <div class="message-input-actions-right">
+              <button class="send-btn" id="btnSend" title="Send">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+              <div class="capture-slot audio-capture-slot" id="audioCaptureSlot" style="display:none">
+                <div class="audio-capture-split" id="audioCaptureSplit">
+                  <button class="audio-capture-btn" id="btnAudioCapture" title="Transcribe audio">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    <span class="audio-capture-shortcut">T</span>
+                  </button>
+                </div>
+                <div class="recording-pill recording-pill-inline" id="audioRecordingPill">
+                  <div class="rec-dot"></div>
+                  <span class="rec-label" id="audioRecLabel">Recording</span>
+                  <div class="waveform" id="audioWaveform"></div>
+                  <div class="pill-actions">
+                    <button class="pill-btn" id="btnAudioPauseResume" title="Pause">&#x23F8;</button>
+                    <button class="pill-btn confirm" id="btnAudioStopRec" title="Confirm">&#x2713;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Restore panel button -->
+  <button class="restore-panel-btn" id="restorePanelBtn" title="Open panel">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+
+  <!-- Agent message modal -->
+  <div class="modal-overlay" id="agentModalOverlay">
+    <div class="agent-modal">
+      <button class="modal-close" id="agentModalClose">&#x2715;</button>
+      <div class="agent-sidebar" id="agentSidebar">
+        <h4>Navigation</h4>
+        <!-- Rendered by JS -->
+      </div>
+      <div class="agent-content" id="agentContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+    <div class="agent-actions-bar" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:900px;">
+      <div class="agent-actions" id="agentActions">
+        <button class="btn-primary" id="btnCopyAgent">Copy for AI</button>
+        <button class="btn-ghost" id="btnSendClaude">Send to Claude (MCP)</button>
+        <button class="btn-ghost" id="btnDownloadMd">Download .md</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback review modal -->
+  <div class="modal-overlay feedback-review-overlay" id="feedbackReviewOverlay">
+    <div class="feedback-review-modal">
+      <div class="feedback-review-header">
+        <h3 id="feedbackReviewTitle">Feedback Review</h3>
+        <button class="modal-close" id="feedbackReviewClose" title="Close">&#x2715;</button>
+      </div>
+
+      <div class="feedback-review-body">
+        <section class="feedback-review-column">
+          <h4>Transcript Timeline</h4>
+          <div class="transcript-timeline" id="transcriptTimeline"></div>
+        </section>
+
+        <section class="feedback-review-column">
+          <h4 id="feedbackReviewOutputTitle">Extracted Output</h4>
+          <div class="change-cards" id="feedbackChangeCards"></div>
+        </section>
+      </div>
+
+      <div class="feedback-review-footer">
+        <button class="btn-generate" id="btnPostFeedbackSummary" type="button">Post summary to thread</button>
+        <button class="btn-secondary" id="btnCancelFeedbackSummary" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New channel modal -->
+  <div class="modal-overlay" id="newChannelOverlay">
+    <div class="new-channel-modal">
+      <button class="modal-close" id="newChannelClose">&#x2715;</button>
+      <h2>Create a channel</h2>
+      <label for="newChannelInput">Channel name</label>
+      <input type="text" id="newChannelInput" placeholder="e.g., design-system">
+      <div class="modal-actions">
+        <button class="btn-secondary" id="newChannelCancel">Cancel</button>
+        <button class="btn-generate" id="newChannelCreate">Create Channel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command palette -->
+  <div class="command-palette" id="commandPalette">
+    <div class="command-palette-box">
+      <input class="command-palette-input" id="commandPaletteInput" placeholder="Search commands&#x2026;" type="text">
+      <div class="command-palette-list" id="commandPaletteList">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Terminal landing script (runs before app) -->
+  <script src="terminal.js"></script>
+
+  <!-- GSAP via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- App scripts -->
+  <script src="prototypes.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
